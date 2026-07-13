@@ -31,7 +31,9 @@ AgriTech     → greenhouse automation and controlled environments
 
 **Python · Linux · NVIDIA Jetson · Docker · Bash · Git · OpenCV · PyTorch · YOLO · ONNX · CUDA · TensorRT**
 
-**GGUF · llama.cpp · QEMU · UTM · ESP32 · Sensors · IoT · Networking · Computer Vision · Automation Systems**
+**Local AI:** llama.cpp · GGUF  
+**Edge hardware:** ESP32 · sensors · cameras  
+**Systems:** QEMU/UTM · networking · automation
 
 ## Current public lab
 
