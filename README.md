@@ -31,10 +31,6 @@ AgriTech     → greenhouse automation and controlled environments
 
 **Python · Linux · NVIDIA Jetson · Docker · Bash · Git · OpenCV · PyTorch · YOLO · ONNX · CUDA · TensorRT**
 
-**Local AI:** llama.cpp · GGUF  
-**Edge hardware:** ESP32 · sensors · cameras  
-**Systems:** QEMU/UTM · networking · automation
-
 ## Current public lab
 
 [`ai-systems-lab`](https://github.com/busa-vesca/ai-systems-lab) — practical experiments and reusable notes around Python, PyTorch, OpenCV, Linux/Docker, Jetson, local LLMs, and edge-system workflows.
