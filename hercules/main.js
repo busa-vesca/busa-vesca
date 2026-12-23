@@ -62,9 +62,12 @@ $('audio').onclick=async()=>{
  $('audio').innerHTML=svg(mute?'mute':'sound');$('audio').title=mute?tr.soundOn:tr.soundOff;$('audio').setAttribute('aria-label',$('audio').title)
  }catch{$('audio').hidden=true}
 }
-function stopInput(){
- keys.clear();stick=null;tap=null;$('knob').style.transform=''
+function clearKeys(){
+ keys.clear()
  document.querySelectorAll('.held').forEach(el=>el.classList.remove('held'))
+}
+function stopInput(){
+ clearKeys();stick=null;tap=null;$('knob').style.transform=''
 }
 function reset(){
  stopInput();game=newRound((Math.random()*2**32)>>>0);end=0;blend=0;sim=0;yaw=0;camHold=0;particles=[];targets=[];last=performance.now();sampleT=-1;dirty=true
@@ -335,15 +338,24 @@ addEventListener('keydown',e=>{
  if(i===4){jump(game);$('paw').classList.add('held')}
 })
 addEventListener('keyup',e=>{let c=e.code;keys.delete(c);keyboard[max(codes.indexOf(c),arrows.indexOf(c))]?.classList.remove('held');if(c==='Space')$('paw').classList.remove('held')})
-function idle(){
+// A visible page can lose window focus while a finger is still steering.
+// Keyup may be lost on blur. Touch control ends on release or pointer cancellation.
+addEventListener('blur',clearKeys)
+function suspendRound(){
  stopInput()
- if(!mode&&game.started&&!game.finished)open('pause')
+ if(ac&&!mute)ac.suspend().catch(()=>{})
 }
-addEventListener('blur',idle)
-document.onvisibilitychange=()=>{
- last=performance.now();if(document.hidden){idle();if(ac&&!mute)ac.suspend()}
- else if(!mute&&!mode&&ac)ac.resume().catch(()=>{})
+function restoreRound(){
+ // Exclude background time. Only the player can open or dismiss the pause menu.
+ last=performance.now();dirty=true
+ if(!mute&&!mode&&ac)ac.resume().catch(()=>{})
 }
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)suspendRound()
+ else restoreRound()
+})
+addEventListener('pagehide',suspendRound)
+addEventListener('pageshow',()=>{if(!document.hidden)restoreRound()})
 addEventListener('resize',resize)
 async function load(){
  resize();scene.src='alpine.webp';terrain.src='field.webp'
@@ -355,7 +367,7 @@ async function load(){
  layer.setAttribute('aria-hidden','true');layer.id='accelerated';gpuCanvas=layer
  canvas.before(layer)
  canvas.style.background='transparent'
- layer.addEventListener('webglcontextlost',e=>{e.preventDefault();idle();location.reload()})
+ layer.addEventListener('webglcontextlost',e=>{e.preventDefault();stopInput();location.reload()})
  draw=renderer(engine,groups,new Uint8Array(world))
  }else{
  ctx=canvas.getContext('2d')
