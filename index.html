@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a0c22">
+<title>BUSA VESCA · Lunar Base</title>
+<meta name="description" content="Drive a lunar rover through the BUSA VESCA portfolio. Explore edge AI, computer vision and autonomous systems.">
+<link rel="icon" href="orbit.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="sky.webp" media="(max-aspect-ratio: 79/50)">
+</head><body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 20v-1.4a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5V20Z"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+<symbol id="radio" viewBox="0 0 24 24"><path d="M8.4 7.8a5.7 5.7 0 0 0 0 8.4m7.2-8.4a5.7 5.7 0 0 1 0 8.4m-10-11.3a9.5 9.5 0 0 0 0 14.2M18.4 4.9a9.5 9.5 0 0 1 0 14.2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m-5 0 5-5"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="small" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 8.8a2.8 2.8 0 0 1 5.4 1.2c0 2.1-2.7 2.3-2.7 4m0 2.6v.1"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M3 5.5 9 3l6 2.5L21 3v15.5L15 21l-6-2.5L3 21zM9 3v15.5m6-13V21"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="return" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 9.6a8 8 0 1 1 .4 6.1"/></symbol>
+<symbol id="jump" viewBox="0 0 24 24"><path d="M5 19h14M6 14l6-6 6 6M8.5 6.5 12 3l3.5 3.5"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path d="M9 21v-3.6c-3.2.9-3.2-1.5-4.6-2M15 21v-3.7a3 3 0 0 0-.9-2.3c3-.34 5.9-1.4 5.9-6.1a4.7 4.7 0 0 0-1.3-3.2 4.4 4.4 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6.4 0C6.4 2.2 5.4 2.5 5.4 2.5a4.4 4.4 0 0 0-.1 3.2A4.7 4.7 0 0 0 4 8.9c0 4.7 2.9 5.8 5.9 6.1a3 3 0 0 0-.9 2.3"/></symbol>
+</svg>
+<main id="scene" aria-label="Lunar Base BUSA VESCA">
+<div id="sky"></div>
+<canvas id="surface" aria-label="Drive with WASD, the arrow keys or the joystick. Select a station to take the rover there."></canvas>
+<canvas id="fx" aria-hidden="true"></canvas><div class="shade"></div>
+<header>
+<button id="brand" title="Return to start" aria-label="BUSA VESCA · Reset"><img src="orbit.svg" alt=""><span>BUSA VESCA<small>AI SYSTEMS ENGINEER</small></span></button>
+<div class="tools">
+<div class="locale" role="group" aria-label="Language">
+<button type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="English" title="English">EN</button>
+<button type="button" data-lang="ru" lang="ru" aria-pressed="false" aria-label="Русский" title="Русский">RU</button>
+</div>
+<button id="audio" class="round" aria-label="Enable sound" title="Enable sound"><svg><use href="#muted"/></svg></button>
+<button id="info" class="round" aria-label="Controls" title="Controls"><svg><use href="#help"/></svg></button>
+<button id="fullscreen" class="round" aria-label="Enter full screen" title="Enter full screen"><svg><use href="#expand"/></svg></button>
+<button id="mapSmall" class="round" aria-label="Base map"><svg><use href="#map"/></svg></button>
+</div>
+</header>
+<nav id="markers" aria-label="Portfolio sections"></nav>
+<div id="load" role="status">Loading lunar base…</div>
+<div id="status" role="status" hidden></div>
+<div id="speed"><div><b id="velocity">00</b><span>KM/H</span></div><div id="segments"></div></div>
+<footer><div><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span id="driveLabel">Drive</span></div>
+<button id="jumpKey"><kbd>Space</kbd><span id="jumpLabel">Jump</span></button>
+<button id="resetKey"><kbd>R</kbd><span id="resetLabel">Reset</span></button></footer>
+<button id="radar" title="Base map" aria-label="Base map"><canvas width="320" height="320" id="mini"></canvas></button>
+<div id="touch"><div id="joy" role="application" aria-label="Steering joystick"><div id="knob"></div></div>
+<button id="jumpBtn" class="round" aria-label="Jump"><svg><use href="#jump"/></svg></button>
+<button id="resetBtn" class="round" aria-label="Reset"><svg><use href="#return"/></svg></button></div>
+</main>
+<dialog id="modal" aria-labelledby="title"><div class="content"><button id="close" class="round" title="Close" aria-label="Close"><svg><use href="#x"/></svg></button><button id="otherLanguage" type="button" lang="ru" aria-label="Русский">RU</button><article></article></div></dialog>
+<script type="module" src="main.js"></script></body></html>
