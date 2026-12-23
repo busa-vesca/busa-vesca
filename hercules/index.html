@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#194244">
+<meta name="description" content="Help Hercules the Borzoi catch five hares in an alpine meadow. Play with touch controls or a keyboard.">
+<title>Hercules • Hare Chase</title>
+<link rel="icon" href="paw.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="icons" xmlns="http://www.w3.org/2000/svg">
+<symbol id="rabbit" viewBox="0 0 36 36"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M11 32c-3-1-6-5-6-10 0-4 2-7 6-9C8 9 6 2 9 1c3-1 7 6 8 11h1C18 5 21-1 24 1c3 2 0 10-2 13 4 2 5 4 7 7l3 3c1 3-1 6-5 6h-7l-2 3zM22 20a1.65 1.65 0 1 0 .01 0Z"/></symbol>
+<symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.4"/><path d="M9.3 2h5.4M12 2v3M19 7l1.5-1.5M12 14l3.25-4"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M7.8 5.5v13m8.4-13v13" stroke-width="4.8"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 9q2.5 3 0 6m2.6-9q5.6 6 0 12"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M2 9h4l5-4v14l-5-4H2z" fill="currentColor"/><path d="m16 10 5 5m0-5-5 5"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M7.5 8c0-5.8 9-5.6 9-.2 0 3.5-4.6 3.6-4.6 6.6m0 4.7v.05" stroke-width="3.2"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+<symbol id="jump" viewBox="0 0 40 40"><g fill="currentColor" stroke="none"><ellipse cx="14" cy="8" rx="3.8" ry="5.4" transform="rotate(-12 14 8)"/><ellipse cx="25" cy="8" rx="3.8" ry="5.4" transform="rotate(12 25 8)"/><ellipse cx="6" cy="16" rx="3.65" ry="5" transform="rotate(-28 6 16)"/><ellipse cx="33.5" cy="16" rx="3.65" ry="5" transform="rotate(28 33.5 16)"/><path d="M10 24q10-18 20 0c6 11-6 8-10 7-3 0-16 4-10-7"/></g><path d="M15 34v3m5-2v4m5-5v3" stroke-width="1.7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" stroke-width="2.8"/></symbol>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M7 3h10v6c0 8-10 8-10 0V3zm0 2H3q0 7 5 7m9-7h4q0 7-5 7M12 15v5m-4 1h8"/></symbol>
+</svg>
+<main>
+<canvas id="background" aria-hidden="true"></canvas>
+<canvas id="field" aria-label="Tap a hare or steer Hercules with the joystick, WASD or the arrow keys."></canvas>
+<div id="light"></div>
+<canvas id="effects" aria-hidden="true"></canvas>
+<div id="hud">
+<div class="counters" dir="ltr">
+<div id="score" class="glass" aria-label="Hares caught"><svg><use href="#rabbit"/></svg><b>0</b><span>/</span>5</div>
+<div id="time" class="glass"><svg><use href="#timer"/></svg><span>00:00</span></div>
+</div>
+<div class="tools" dir="ltr">
+<div class="glass" id="languages" role="group" aria-label="Language">
+<button type="button" data-lang="en" lang="en" title="English" aria-label="English" aria-pressed="true">EN</button>
+<button type="button" data-lang="ru" lang="ru" title="Русский" aria-label="Русский" aria-pressed="false">RU</button>
+<button type="button" data-lang="he" lang="he" title="עברית" aria-label="עברית" aria-pressed="false">HE</button>
+</div>
+<label class="glass" id="compact" for="langSelect">
+<span aria-hidden="true" id="shortCode">EN</span>
+<select id="langSelect" aria-label="Language">
+<option value="en" lang="en">English</option>
+<option value="ru" lang="ru">Русский</option>
+<option value="he" lang="he" dir="rtl">עברית</option>
+</select>
+</label>
+<button id="audio" class="glass" title="Turn sound on" aria-label="Turn sound on"><svg><use href="#mute"/></svg></button>
+<button id="mapButton" class="glass" title="Meadow map" aria-label="Meadow map"><svg><use href="#map"/></svg></button>
+<button id="helpButton" class="glass" title="How to play" aria-label="How to play"><svg><use href="#help"/></svg></button>
+<button id="pauseButton" class="glass" title="Pause" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+</div>
+<button id="miniButton" aria-label="Meadow map" title="Meadow map (M)"><canvas id="mini" width="320" height="320"></canvas></button>
+<div id="joy" role="application" aria-label="Joystick"><i></i><i></i><i></i><i></i><div id="knob"></div></div>
+<div class="controls glass">
+<span><span class="keys" dir="ltr"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span id="runLabel">Run</span></span>
+<button id="space"><kbd id="spaceLabel">Space</kbd><span id="jumpLabel">Jump</span></button>
+<span><svg><use href="#mouse"/></svg><span id="lookLabel">Look around</span></span>
+</div>
+<button id="paw" title="Jump" aria-label="Jump"><svg><use href="#jump"/></svg></button>
+<div id="hint" class="glass" role="status"></div>
+<button id="locate" class="glass"><svg><use href="#rabbit"/></svg><span id="findLabel">Find a hare</span></button>
+</div>
+</main>
+<div id="loading" role="status"><svg><use href="#jump"/></svg><strong id="name">Hercules</strong><span id="loadingText">Getting the meadow ready…</span></div>
+<dialog id="panel" aria-labelledby="title">
+<button id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
+<div id="emblem"><svg><use href="#jump"/></svg></div>
+<h1 id="title"></h1>
+<div id="content"></div>
+<div class="actions"><button id="resume">Resume</button><button id="again"><svg><use href="#restart"/></svg><span id="restartLabel">Restart</span></button></div>
+</dialog>
+<script type="module" src="main.js"></script>
+</body></html>
