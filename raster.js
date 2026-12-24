@@ -597,50 +597,50 @@ function asmFunc(imports) {
   $4 = Math_fround($4);
   $5_1 = Math_fround($5_1);
   $6_1 = Math_fround($6_1);
-  var $7_1 = 0, $8 = 0, $9 = Math_fround(0), $10 = Math_fround(0), $11 = 0, $12 = 0, $13 = Math_fround(0), $14 = Math_fround(0), $15 = Math_fround(0), $16 = Math_fround(0), $17 = 0, $18 = 0, $19 = 0, $20 = Math_fround(0), $21 = Math_fround(0), $22 = Math_fround(0), $23 = 0, $24 = Math_fround(0), $25 = Math_fround(0), $26 = Math_fround(0), $27 = Math_fround(0), $28 = Math_fround(0), $29 = Math_fround(0), $30 = Math_fround(0), $31 = Math_fround(0), $32 = Math_fround(0), $33 = Math_fround(0), $34 = 0, $35 = 0, $36 = 0, $37 = Math_fround(0), $38 = Math_fround(0), $39 = Math_fround(0), $40 = 0, $41 = Math_fround(0), $42 = Math_fround(0), $43 = Math_fround(0), $44 = Math_fround(0), $45 = Math_fround(0), $46 = Math_fround(0), $47 = Math_fround(0), $48 = Math_fround(0), $49 = Math_fround(0), $50 = 0;
-  $30 = $1($5_1);
-  $31 = $0($5_1);
-  $32 = $1($6_1);
-  $33 = $0($6_1);
+  var $7_1 = 0, $8 = 0, $9 = Math_fround(0), $10 = Math_fround(0), $11 = 0, $12 = Math_fround(0), $13 = 0, $14 = 0, $15 = Math_fround(0), $16 = 0, $17 = Math_fround(0), $18 = Math_fround(0), $19 = 0, $20 = 0, $21 = Math_fround(0), $22 = Math_fround(0), $23 = Math_fround(0), $24 = 0, $25 = Math_fround(0), $26 = Math_fround(0), $27 = Math_fround(0), $28 = Math_fround(0), $29 = Math_fround(0), $30 = Math_fround(0), $31 = 0, $32 = Math_fround(0), $33 = Math_fround(0), $34 = Math_fround(0), $35 = Math_fround(0), $36 = 0, $37 = 0, $38 = 0, $39 = Math_fround(0), $40 = Math_fround(0), $41 = Math_fround(0), $42 = 0, $43 = Math_fround(0), $44 = Math_fround(0), $45 = Math_fround(0), $46 = Math_fround(0), $47 = Math_fround(0), $48 = Math_fround(0), $49 = Math_fround(0), $50 = Math_fround(0), $51 = Math_fround(0), $52 = 0;
+  $32 = $1($5_1);
+  $33 = $0($5_1);
+  $34 = $1($6_1);
+  $35 = $0($6_1);
   $0_1 = ($0_1 << 5) + 50397184 | 0;
   while (1) {
-   if (($1_1 | 0) > ($34 | 0)) {
+   if (($1_1 | 0) > ($36 | 0)) {
     $10 = Math_fround(0.0);
     $7_1 = 0;
     while (1) {
      if (($7_1 | 0) < 3) {
       block : {
-       $11 = Math_imul($7_1, 10) + $0_1 | 0;
-       $5_1 = Math_fround(Math_fround(HEAP16[$11 >> 1]) * Math_fround(.00390625));
-       $9 = Math_fround(Math_fround(HEAP16[$11 + 2 >> 1]) * Math_fround(.00390625));
-       $15 = Math_fround(Math_fround(HEAP16[$11 + 4 >> 1]) * Math_fround(.00390625));
-       $6_1 = Math_fround(Math_fround($9 * $33) + Math_fround($15 * $32));
-       $16 = Math_fround(Math_fround(Math_fround($2_1 - global$5) + Math_fround($30 * $5_1)) - Math_fround($31 * $6_1));
-       $6_1 = Math_fround(Math_fround(Math_fround($4 - global$7) + Math_fround($31 * $5_1)) + Math_fround($30 * $6_1));
-       $14 = Math_fround(Math_fround($16 * global$9) - Math_fround($6_1 * global$8));
-       if ($14 < Math_fround(.3100000023841858)) {
+       $8 = Math_imul($7_1, 10) + $0_1 | 0;
+       $5_1 = Math_fround(Math_fround(HEAP16[$8 >> 1]) * Math_fround(.00390625));
+       $9 = Math_fround(Math_fround(HEAP16[$8 + 2 >> 1]) * Math_fround(.00390625));
+       $17 = Math_fround(Math_fround(HEAP16[$8 + 4 >> 1]) * Math_fround(.00390625));
+       $6_1 = Math_fround(Math_fround($9 * $35) + Math_fround($17 * $34));
+       $18 = Math_fround(Math_fround(Math_fround($2_1 - global$5) + Math_fround($32 * $5_1)) - Math_fround($33 * $6_1));
+       $6_1 = Math_fround(Math_fround(Math_fround($4 - global$7) + Math_fround($33 * $5_1)) + Math_fround($32 * $6_1));
+       $15 = Math_fround(Math_fround($18 * global$9) - Math_fround($6_1 * global$8));
+       if ($15 < Math_fround(.3100000023841858)) {
         $10 = Math_fround(-1.0e3);
         break block;
        }
-       $5_1 = Math_fround(Math_fround(1.0) / $14);
-       $13 = Math_fround(global$2 * $5_1);
-       $6_1 = Math_fround(global$3 + Math_fround($13 * Math_fround(Math_fround($16 * global$8) + Math_fround($6_1 * global$9))));
-       $9 = Math_fround(global$4 - Math_fround($13 * Math_fround(Math_fround(Math_fround($3_1 - global$6) + Math_fround($32 * $9)) - Math_fround($33 * $15))));
-       $10 = Math_fround($10 + $14);
+       $5_1 = Math_fround(Math_fround(1.0) / $15);
+       $12 = Math_fround(global$2 * $5_1);
+       $6_1 = Math_fround(global$3 + Math_fround($12 * Math_fround(Math_fround($18 * global$8) + Math_fround($6_1 * global$9))));
+       $9 = Math_fround(global$4 - Math_fround($12 * Math_fround(Math_fround(Math_fround($3_1 - global$6) + Math_fround($34 * $9)) - Math_fround($35 * $17))));
+       $10 = Math_fround($10 + $15);
        if ($7_1) {
         if (($7_1 | 0) == 1) {
-         $25 = $6_1;
-         $26 = $9;
-         $41 = $5_1;
+         $26 = $6_1;
+         $27 = $9;
+         $43 = $5_1;
         } else {
-         $27 = $6_1;
-         $28 = $9;
-         $42 = $5_1;
+         $28 = $6_1;
+         $29 = $9;
+         $44 = $5_1;
         }
        } else {
-        $20 = $6_1;
-        $21 = $9;
-        $29 = $5_1;
+        $21 = $6_1;
+        $22 = $9;
+        $30 = $5_1;
        }
        $7_1 = $7_1 + 1 | 0;
        continue;
@@ -650,105 +650,112 @@ function asmFunc(imports) {
     };
     if (!($10 <= Math_fround(0.0))) {
      __inlined_func$4 : {
-      $12 = HEAP32[$0_1 + 6 >> 2] & 16777215;
-      $8 = HEAP32[$0_1 + 16 >> 2] & 16777215;
-      $17 = HEAP32[$0_1 + 26 >> 2] & 16777215;
-      $18 = ~~Math_fround(Math_max(Math_fround(Math_min(Math_fround(Math_fround(Math_fround($10 * Math_fround(.3330000042915344)) + Math_fround(-28.0)) * Math_fround(1.4800000190734863)), Math_fround(135.0))), Math_fround(0.0))) >>> 0;
-      $6_1 = Math_fround($26 - $21);
-      $9 = Math_fround($27 - $20);
-      $10 = Math_fround($25 - $20);
-      $13 = Math_fround($28 - $21);
-      $5_1 = Math_fround(Math_fround($6_1 * $9) - Math_fround($10 * $13));
+      $8 = HEAP32[$0_1 + 6 >> 2] & 16777215;
+      $11 = HEAP32[$0_1 + 16 >> 2] & 16777215;
+      $19 = HEAP32[$0_1 + 26 >> 2] & 16777215;
+      $20 = ~~Math_fround(Math_max(Math_fround(Math_min(Math_fround(Math_fround(Math_fround($10 * Math_fround(.3330000042915344)) + Math_fround(-28.0)) * Math_fround(1.4800000190734863)), Math_fround(135.0))), Math_fround(0.0))) >>> 0;
+      $24 = HEAPU8[$0_1 + 9 | 0];
+      $6_1 = Math_fround($27 - $22);
+      $9 = Math_fround($28 - $21);
+      $10 = Math_fround($26 - $21);
+      $12 = Math_fround($29 - $22);
+      $5_1 = Math_fround(Math_fround($6_1 * $9) - Math_fround($10 * $12));
       if ($5_1 < Math_fround(.11999999731779099)) {
        break __inlined_func$4
       }
       $7_1 = global$0 - 1 | 0;
-      $11 = ~~Math_fround(Math_max(Math_fround(Math_max($25, $27)), $20));
-      $35 = ($7_1 | 0) < ($11 | 0) ? $7_1 : $11;
-      $7_1 = ~~Math_fround(Math_ceil(Math_fround(Math_min(Math_fround(Math_min($25, $27)), $20))));
-      $11 = ($7_1 | 0) >= 0 ? $7_1 : 0;
-      if (($35 | 0) < ($11 | 0)) {
+      $16 = ~~Math_fround(Math_max(Math_fround(Math_max($26, $28)), $21));
+      $37 = ($7_1 | 0) < ($16 | 0) ? $7_1 : $16;
+      $7_1 = ~~Math_fround(Math_ceil(Math_fround(Math_min(Math_fround(Math_min($26, $28)), $21))));
+      $16 = ($7_1 | 0) >= 0 ? $7_1 : 0;
+      if (($37 | 0) < ($16 | 0)) {
        break __inlined_func$4
       }
       $7_1 = global$1 - 1 | 0;
-      $19 = ~~Math_fround(Math_max(Math_fround(Math_max($26, $28)), $21));
-      $36 = ($7_1 | 0) < ($19 | 0) ? $7_1 : $19;
-      $7_1 = ~~Math_fround(Math_ceil(Math_fround(Math_min(Math_fround(Math_min($26, $28)), $21))));
+      $13 = ~~Math_fround(Math_max(Math_fround(Math_max($27, $29)), $22));
+      $38 = ($7_1 | 0) < ($13 | 0) ? $7_1 : $13;
+      $7_1 = ~~Math_fround(Math_ceil(Math_fround(Math_min(Math_fround(Math_min($27, $29)), $22))));
       $7_1 = ($7_1 | 0) >= 0 ? $7_1 : 0;
-      if (($36 | 0) < ($7_1 | 0)) {
+      if (($38 | 0) < ($7_1 | 0)) {
        break __inlined_func$4
       }
-      $14 = Math_fround(($12 & 255) >>> 0);
-      $43 = Math_fround(Math_fround(($8 & 255) >>> 0) - $14);
-      $15 = Math_fround(($12 >>> 8 & 255) >>> 0);
-      $44 = Math_fround(Math_fround(($8 >>> 8 & 255) >>> 0) - $15);
-      $16 = Math_fround($12 >>> 16 >>> 0);
-      $45 = Math_fround(Math_fround($8 >>> 16 >>> 0) - $16);
-      $13 = Math_fround(Math_fround(-$13) / $5_1);
-      $22 = Math_fround(Math_fround($11 | 0) - $20);
-      $37 = Math_fround($9 / $5_1);
-      $24 = Math_fround(Math_fround($7_1 | 0) - $21);
-      $9 = Math_fround(Math_fround($13 * $22) + Math_fround($37 * $24));
-      $38 = Math_fround($6_1 / $5_1);
-      $6_1 = Math_fround($38 * $22);
-      $22 = Math_fround(Math_fround(-$10) / $5_1);
-      $10 = Math_fround($6_1 + Math_fround($22 * $24));
-      $19 = ($8 | 0) == ($12 | 0);
-      if ($19) {
-       $19 = ($8 | 0) == ($17 | 0)
+      $15 = Math_fround(($8 & 255) >>> 0);
+      $45 = Math_fround(Math_fround(($11 & 255) >>> 0) - $15);
+      $17 = Math_fround(($8 >>> 8 & 255) >>> 0);
+      $46 = Math_fround(Math_fround(($11 >>> 8 & 255) >>> 0) - $17);
+      $18 = Math_fround($8 >>> 16 >>> 0);
+      $47 = Math_fround(Math_fround($11 >>> 16 >>> 0) - $18);
+      $12 = Math_fround(Math_fround(-$12) / $5_1);
+      $23 = Math_fround(Math_fround($16 | 0) - $21);
+      $39 = Math_fround($9 / $5_1);
+      $25 = Math_fround(Math_fround($7_1 | 0) - $22);
+      $9 = Math_fround(Math_fround($12 * $23) + Math_fround($39 * $25));
+      $40 = Math_fround($6_1 / $5_1);
+      $6_1 = Math_fround($40 * $23);
+      $23 = Math_fround(Math_fround(-$10) / $5_1);
+      $10 = Math_fround($6_1 + Math_fround($23 * $25));
+      $31 = ($8 | 0) == ($11 | 0);
+      if ($31) {
+       $31 = ($11 | 0) == ($19 | 0)
       }
-      $24 = Math_fround(Math_fround(($17 & 255) >>> 0) - $14);
-      $46 = Math_fround(Math_fround(($17 >>> 8 & 255) >>> 0) - $15);
-      $47 = Math_fround(Math_fround($17 >>> 16 >>> 0) - $16);
-      $48 = Math_fround($41 - $29);
-      $49 = Math_fround($42 - $29);
-      $8 = 256 - $18 | 0;
-      $17 = Math_imul($8, $12 & 65280) + Math_imul($18, 33280) >>> 8 & 65280 | (Math_imul($8, $12 & 16711935) + Math_imul($18, 12583077) >>> 8 & 16711935 | -16777216);
+      $25 = Math_fround(Math_fround(($19 & 255) >>> 0) - $15);
+      $48 = Math_fround(Math_fround(($19 >>> 8 & 255) >>> 0) - $17);
+      $49 = Math_fround(Math_fround($19 >>> 16 >>> 0) - $18);
+      $50 = Math_fround($43 - $30);
+      $51 = Math_fround($44 - $30);
+      $11 = 256 - $20 | 0;
+      $19 = Math_imul($11, $8 & 65280) + Math_imul($20, 33280) >>> 8 & 65280 | (Math_imul($11, $8 & 16711935) + Math_imul($20, 12583077) >>> 8 & 16711935 | -16777216);
       while (1) {
-       if (($7_1 | 0) <= ($36 | 0)) {
+       if (($7_1 | 0) <= ($38 | 0)) {
         $5_1 = $9;
         $6_1 = $10;
-        $8 = $11 + Math_imul(global$0, $7_1) << 2;
-        $12 = $11;
+        $13 = $16 + Math_imul(global$0, $7_1) << 2;
+        $11 = $16;
         while (1) {
-         if (($12 | 0) <= ($35 | 0)) {
+         if (($11 | 0) <= ($37 | 0)) {
           block3 : {
            if ($6_1 < Math_fround(-7.999999797903001e-05) | $5_1 < Math_fround(-7.999999797903001e-05) | Math_fround($5_1 + $6_1) > Math_fround(1.0000799894332886)) {
             break block3
            }
-           $39 = Math_fround(Math_fround($29 + Math_fround($5_1 * $48)) + Math_fround($6_1 * $49));
-           if ($39 <= HEAPF32[$8 + 16842752 >> 2]) {
+           $41 = Math_fround(Math_fround($30 + Math_fround($5_1 * $50)) + Math_fround($6_1 * $51));
+           if ($41 <= HEAPF32[$13 + 16842752 >> 2]) {
             break block3
            }
-           $50 = $8 + 65536 | 0;
-           if ($19) {
-            $23 = $17
+           if ($31) {
+            $8 = $19
            } else {
-            $23 = 256 - $18 | 0;
-            $40 = ~~Math_fround(Math_min(Math_fround(Math_max(Math_fround(Math_fround($14 + Math_fround($43 * $5_1)) + Math_fround($24 * $6_1)), Math_fround(0.0))), Math_fround(255.0))) >>> 0 | ~~Math_fround(Math_min(Math_fround(Math_max(Math_fround(Math_fround($15 + Math_fround($44 * $5_1)) + Math_fround($46 * $6_1)), Math_fround(0.0))), Math_fround(255.0))) >>> 0 << 8 | ~~Math_fround(Math_min(Math_fround(Math_max(Math_fround(Math_fround($16 + Math_fround($45 * $5_1)) + Math_fround($47 * $6_1)), Math_fround(0.0))), Math_fround(255.0))) >>> 0 << 16;
-            $23 = Math_imul($23, $40 & 65280) + Math_imul($18, 33280) >>> 8 & 65280 | (Math_imul($23, $40 & 16711935) + Math_imul($18, 12583077) >>> 8 & 16711935 | -16777216);
+            $8 = 256 - $20 | 0;
+            $14 = ~~Math_fround(Math_min(Math_fround(Math_max(Math_fround(Math_fround($15 + Math_fround($45 * $5_1)) + Math_fround($25 * $6_1)), Math_fround(0.0))), Math_fround(255.0))) >>> 0 | ~~Math_fround(Math_min(Math_fround(Math_max(Math_fround(Math_fround($17 + Math_fround($46 * $5_1)) + Math_fround($48 * $6_1)), Math_fround(0.0))), Math_fround(255.0))) >>> 0 << 8 | ~~Math_fround(Math_min(Math_fround(Math_max(Math_fround(Math_fround($18 + Math_fround($47 * $5_1)) + Math_fround($49 * $6_1)), Math_fround(0.0))), Math_fround(255.0))) >>> 0 << 16;
+            $8 = Math_imul($8, $14 & 65280) + Math_imul($20, 33280) >>> 8 & 65280 | (Math_imul($8, $14 & 16711935) + Math_imul($20, 12583077) >>> 8 & 16711935 | -16777216);
            }
-           HEAP32[$50 >> 2] = $23;
-           HEAPF32[$8 + 16842752 >> 2] = $39;
+           $14 = $13 + 65536 | 0;
+           $52 = $14;
+           if ($24) {
+            $42 = 256 - $24 | 0;
+            $14 = HEAP32[$14 >> 2];
+            $8 = Math_imul($42, $14 & 65280) + Math_imul($8 & 65280, $24) >>> 8 & 65280 | (Math_imul($42, $14 & 16711935) + Math_imul($8 & 16711935, $24) >>> 8 & 16711935 | -16777216);
+           }
+           HEAP32[$52 >> 2] = $8;
+           HEAPF32[$13 + 16842752 >> 2] = $41;
           }
-          $12 = $12 + 1 | 0;
-          $5_1 = Math_fround($5_1 + $13);
-          $6_1 = Math_fround($6_1 + $38);
-          $8 = $8 + 4 | 0;
+          $11 = $11 + 1 | 0;
+          $5_1 = Math_fround($5_1 + $12);
+          $6_1 = Math_fround($6_1 + $40);
+          $13 = $13 + 4 | 0;
           continue;
          }
          break;
         };
         $7_1 = $7_1 + 1 | 0;
-        $9 = Math_fround($9 + $37);
-        $10 = Math_fround($10 + $22);
+        $9 = Math_fround($9 + $39);
+        $10 = Math_fround($10 + $23);
         continue;
        }
        break;
       };
      }
     }
-    $34 = $34 + 1 | 0;
+    $36 = $36 + 1 | 0;
     $0_1 = $0_1 + 32 | 0;
     continue;
    }

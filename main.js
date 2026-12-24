@@ -1,11 +1,11 @@
-import {languages,chooseLanguage} from './languages.js';
+import {languages,chooseLanguage} from './languages.js?v=3';
 const languageKey='vesca-lunar-base-language';
 let savedLanguage;
 try{savedLanguage=localStorage.getItem(languageKey)}catch{}
 let lang=chooseLanguage(new URL(location.href).searchParams.get('lang'),savedLanguage);
 let tr=languages[lang];
-import {ports} from './ports.js';
-import {start,route,pilot,drive,diff,clamp,dist} from './drive.js';
+import {ports} from './ports.js?v=3';
+import {start,route,pilot,drive,diff,clamp,dist} from './drive.js?v=3';
 const $=s=>document.querySelector(s),icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const {sin,cos,abs,max,min,round,floor,hypot,atan2,PI}=Math;
 const canvas=$('#surface'),ctx=canvas.getContext('2d'),fx=$('#fx'),g=fx.getContext('2d'),modal=$('dialog');
@@ -54,7 +54,7 @@ function render(high){
  let portrait=clamp((1.17-W/H)/.61,0,1);
  let pull=clamp((-car.z-2.8)*.079,0,1);
  const d=13.43-3.58*portrait+pull*3.73;
- f=min(H*1.042,W*(.74-.078*portrait));
+ f=min(H*1.042,W*(.654-.090*portrait));
  hor=H*(.327+.067*portrait-.053*pull);
  camY=(H*(.778-.051*portrait)-hor)*d/f;
  camX=car.x-sin(yaw)*d;camZ=car.z+cos(yaw)*d;
@@ -64,21 +64,24 @@ function render(high){
  E.view(w,h,camX,camY,camZ,yaw,f*scale,hor*scale,car.x,car.z,car.y,car.yaw);
  const ca=cos(car.yaw),sa=sin(car.yaw);
  let excluded=new Set();
- for(let [index,a] of world.groups.entries()){
+ for(let a of world.groups){
  let draw=(x=0,y=0,z=0,ang=0,spin=0)=>E.draw(a.start,a.count,x,y,z,ang,spin);
  if(a.name==='wheel'){
  for(let i of [-1,1])for(let j of [-1.024,0,1.024])draw(car.x+i*1.03*ca-j*sa,car.y+.453,car.z+i*1.03*sa+j*ca,car.yaw,car.wheel)
  }else if(a.name==='car')draw(car.x,car.y+.009*sin(car.wheel*4),car.z,car.yaw);
  else {
- if(index<3){
- let p=ports[index],[x,y,z]=project(p.bx,p.top,p.bz);
+ if(a.name==='glass'&&excluded.has('greenhouse'))continue;
+ let p=ports.find(p=>p.mesh===a.name);
+ if(p){
+ let [x,y,z]=project(p.bx,p.top,p.bz);
  if(z<d&&abs(x-W/2)<f*(p.r+1.12)/max(.01,z)&&y<H*.8){
- excluded.add(p);continue
+ excluded.add(p.mesh);continue
  }}
  draw()
  }}
  lights=[];
- const light=([x,y,z,color,r],blink=false)=>{
+ const light=([x,y,z,color,r,owner],blink=false)=>{
+ if(excluded.has(owner))return;
  let [sx,sy,d]=project(x,y,z);
  if(d>0&&E.visible(floor(sx*scale),floor(sy*scale),d))lights.push([sx,sy,color,clamp(r*f/d,4,125),blink])};
  world.glints.forEach(a=>light(a));world.blink.forEach(a=>light(a,true));
@@ -95,14 +98,18 @@ function render(high){
  const [px,py,pz]=project(p.x,.07,p.z);
  let width=f*p.r/z;
  let tag=p.tag;
- let show=!excluded.has(p)&&z>2&&x>0&&x<W&&y<H*.72;
+ let show=!excluded.has(p.mesh)&&z>2&&x>0&&x<W&&y<H*.72;
  if(show){
  let half=tag.offsetWidth/2;
  let tx=clamp(x,half+9,W-half-9);
  let ln=clamp(H*(touch?.026:.037),14,42),ty=max(y-ln,tag.offsetHeight+10);
+ if(W<760){
+  if(p.id==='projects')ty-=46;
+  else if(p.id==='about'||p.id==='contact')ty-=16;
+ }
  if((tx<W*.24||tx>W*.78)&&ty<88&&H>500)ty=94+tag.offsetHeight;
  if(W<680&&ty<66+tag.offsetHeight)ty=66+tag.offsetHeight;
- if(labels.some(a=>abs(a.x-tx)<a.half+half+5&&abs(a.y-ty)<50))show=false;
+ if(labels.some(a=>abs(a.x-tx)<a.half+half+5&&abs(a.y-ty)<tag.offsetHeight+5))show=false;
  if(show){tag.style.left=tx+'px';tag.style.top=ty+'px';tag.style.setProperty('--line',max(9,y-ty)+'px');labels.push({x:tx,y:ty,half})}
  regions.push({p,x:mid,y:(bot+y)*.5,w:width,h:(bot-y)*.57,z});
  }
@@ -154,8 +161,8 @@ function drawMap(c,mini){
  for(let p of ports){
  v.strokeStyle='#ede9ff9b';v.lineWidth=.36;v.beginPath();v.setLineDash([.8,.85]);v.moveTo(0,0);v.lineTo(p.x,p.z);v.lineTo(p.bx*.95,p.bz*.9);v.stroke();v.setLineDash([]);
  let x=p.bx*.95,z=p.bz*.87;
- circle(x,z,mini?2.46:2,'#75789766','#efeaff85');circle(x,z,mini?1.32:1.28,p===parked?'#ff9451':'#fff');
- if(!mini){v.textAlign='center';v.font='bold 2.85px Manrope';v.fillStyle='white';v.fillText(p.label,x,z-3.34)}
+ circle(x,z,mini?2.46:2,'#75789766','#efeaff85');circle(x,z,mini?1.32:1.28,p===parked?'#ff9451':p.id==='greenhouse'?'#7deac4':p.id==='construction'?'#ffc55e':'#fff');
+ if(!mini){v.textAlign=x<0?'right':x>0?'left':'center';v.font='bold 3.05px Manrope';v.fillStyle='white';v.fillText(p.label,x+Math.sign(x)*3.1,z+(x?1:-3.1))}
  }
  v.translate(car.x,car.z);v.rotate(car.yaw);v.fillStyle='#ff8534';v.strokeStyle='#ffcd9b';v.lineWidth=.28;v.beginPath();v.moveTo(0,-3.41);v.lineTo(2.43,2.69);v.lineTo(0,1.53);v.lineTo(-2.43,2.69);v.closePath();v.fill();v.stroke();v.restore();
  if(mini){v.fillStyle='white';v.textAlign='center';v.font='bold 26px Manrope';v.fillText('N',w*.5,39)}
@@ -218,6 +225,8 @@ function panelContent(id){
  case 'about':return ['user',tr.about,'BUSA VESCA','<p><strong>AI Systems Engineer</strong></p>'+tr.aboutText+'<button data-go="1" class="cta">'+tr.toProjects+'</button>'];
  case 'projects':return ['box',tr.launch,tr.projects,tr.items.map((body,i)=>'<div class="project"><b>'+projectNames[i]+'</b>'+body+'</div>').join('')+'<button data-go="2" class="cta">'+tr.toContact+'</button>'];
  case 'contact':return ['radio',tr.comms,tr.contact,tr.contactText+'<a class="cta" href="https://github.com/busa-vesca" target="_blank" rel="noopener noreferrer">'+icon('git')+' '+tr.git+'</a>'];
+ case 'greenhouse':return ['leaf',tr.greenhouse,tr.greenTitle,'<img class="stationView" src="berries.webp" alt="'+tr.greenView+'"><p>'+tr.greenText+'</p><button data-go="4" class="cta">'+icon('crane')+tr.toBuild+'</button>'];
+ case 'construction':return ['crane',tr.construction,tr.buildTitle,'<img class="stationView" src="crane.webp" alt="'+tr.buildView+'"><p>'+tr.buildText+'</p><button data-map class="cta">'+icon('map')+tr.map+'</button>'];
  case 'help':return ['help',tr.manual,tr.help,tr.instructions.map(([name,body])=>'<div class="step"><b>'+name+'</b>'+body+'</div>').join('')+'<button class="cta" data-map>'+tr.map+'</button>'];
  case 'map':return ['map',tr.navigation,tr.map,'<canvas width="800" height="380" id="big"></canvas>'+ports.map((p,i)=>'<button class="stop" data-go="'+i+'">'+icon(p.icon)+p.label+'<em>'+(parked===p?tr.here:round(dist(car,p))+' '+tr.unit)+'</em></button>').join('')+'<button class="cta" data-home>'+tr.home+'</button>'];
  }
@@ -273,7 +282,7 @@ $('#fullscreen').onclick=async()=>{
 };
 document.onfullscreenchange=()=>{let b=$('#fullscreen'),on=!!document.fullscreenElement;b.title=on?tr.exit:tr.full;b.innerHTML=icon(on?'small':'expand');b.setAttribute('aria-label',b.title);resize()};
 for(let p of ports){
- let tag=document.createElement('button');tag.className='tag';tag.innerHTML=icon(p.icon)+p.label;tag.onclick=()=>go(p);p.tag=tag;$('#markers').appendChild(tag);tag.style.visibility='hidden'
+ let tag=document.createElement('button');tag.className='tag';tag.dataset.station=p.id;tag.innerHTML=icon(p.icon)+p.label;tag.onclick=()=>go(p);p.tag=tag;$('#markers').appendChild(tag);tag.style.visibility='hidden'
 }
 let drag;
 const point=e=>regions.find(r=>abs(e.clientX-r.x)<r.w&&abs(e.clientY-r.y)<r.h)?.p;
@@ -320,12 +329,14 @@ addEventListener('resize',resize);
 async function load(){
  resize();
  const asset=async url=>{let r=await fetch(url);if(!r.ok)throw Error(url);return r.arrayBuffer()};
- let ground=new Image();ground.src='regolith.webp';
- let [wasm,objects,geometry]=await Promise.all([asset('engine.wasm').then(b=>WebAssembly.instantiate(b)).catch(async()=>({instance:{exports:await import('./raster.js')}})),fetch('world.json').then(r=>r.json()),asset('world.bin'),ground.decode(),document.fonts.ready]);
+ let ground=new Image();ground.src='regolith.webp?v=3';
+ let [wasm,objects,geometry]=await Promise.all([asset('engine.wasm?v=3').then(b=>WebAssembly.instantiate(b)).catch(async()=>({instance:{exports:await import('./raster.js?v=3')}})),fetch('world.json?v=3').then(r=>r.json()),asset('world.bin?v=3'),ground.decode(),document.fonts.ready]);
  world=objects;E=wasm.instance.exports;mem=new Uint8Array(E.memory.buffer);
  let tmp=document.createElement('canvas');tmp.width=tmp.height=2048;let c=tmp.getContext('2d');c.drawImage(ground,0,0);
  mem.set(c.getImageData(0,0,2048,2048).data,33619968);tmp.width=tmp.height=1;mem.set(new Uint8Array(geometry),50397184);
- reset();render(true);effects(0);$('#load').hidden=true;requestAnimationFrame(tick)
+ reset();render(true);effects(0);$('#load').hidden=true;requestAnimationFrame(tick);
+ const target=new URL(location.href).searchParams.get('station'),port=ports.find(p=>p.id===target);
+ if(port)go(port)
 }
 updateLanguage(lang);
 load().catch(e=>{console.error(e);$('#load').hidden=true;$('#load').innerHTML='<button>'+tr.retry+'</button>';$('#load button').onclick=()=>location.reload();$('#info').onclick=()=>openPanel('map');openPanel('map')})

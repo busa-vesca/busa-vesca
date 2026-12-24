@@ -132,3 +132,24 @@ strong{font-weight:800;color:white}
 @media(max-width:355px){
  #brand img{display:none}.tools .round{height:32px;width:32px}.locale button{width:30px}.locale{height:33px;padding:2px}
 }
+
+.stationView{display:block;width:100%;aspect-ratio:20/9;border-radius:15px;border:1px solid #fff2;margin:18px 0}
+[data-station=greenhouse] svg,[data-panel=greenhouse] .eyebrow{color:#7deac4}
+[data-station=greenhouse]:after{background:#62e6ba;box-shadow:0 0 0 5px #73ffd540,0 0 16px #54ffb4}
+[data-station=construction] svg,[data-panel=construction] .eyebrow{color:#ffc55e}
+[data-panel=construction] h1,[data-panel=greenhouse] h1{font-size:clamp(1.03rem,5vw,1.62rem)}
+#big{height:auto;aspect-ratio:40/19}
+@media(max-width:950px){
+ .tag{font-size:.82rem;padding:0 10px;gap:6px;height:35px}
+ .tag svg{width:16px;height:16px}
+}
+@media(max-width:650px),(max-height:560px){
+ .tag{font-size:.78rem;gap:4px;padding:0 8px;height:32px}
+ .tag svg{width:15px;height:15px}
+ .stop{padding:11px 12px;gap:9px}
+ .stop em{font-size:.81rem}
+}
+@media(max-width:365px){
+ .stop{font-size:.85rem;padding:10px 8px;gap:6px}
+ .stop em{font-size:.75rem}
+}

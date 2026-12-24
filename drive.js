@@ -1,15 +1,15 @@
-import {ports} from './ports.js';
+import {ports} from './ports.js?v=3';
 const {sin,cos,hypot,atan2,abs,min,max}=Math;
 export const clamp=(x,a,b)=>min(b,max(a,x));
 export const diff=(a,b)=>atan2(sin(a-b),cos(a-b));
 export const start=()=>({x:0,z:0,y:0,yaw:.69,v:0,vy:0,wheel:0});
 export const dist=(a,b)=>hypot(a.x-b.x,a.z-b.z);
 export const obstacles=ports.map(p=>({x:p.bx,z:p.bz,r:p.r+1.14}));
-for(let i of [-1,1])for(let [x,z,r] of [[5.1,-15.4,2.05],[7.99,-17,2],[16.2,-10.85,2.65],[17.3,6.76,2.04]])obstacles.push({x:x*i,z,r});
+for(let i of [-1,1])for(let [x,z,r] of [[12.95,-14.91,2.04],[15.85,-15.21,2.04],[16.2,-10.85,2.65],[17.3,6.76,2.04]])obstacles.push({x:x*i,z,r});
 export function constrain(p){
  let hit=false;
  for(let k=0;k<4;k++){
-  p.x=clamp(p.x,-19,19);p.z=clamp(p.z,-24,13);
+  p.x=clamp(p.x,-21,21);p.z=clamp(p.z,-24,13);
   for(let o of obstacles){
    let d=dist(p,o);if(d>=o.r)continue;
    let a=atan2(p.x-o.x,p.z-o.z);p.x=o.x+sin(a)*o.r;p.z=o.z+cos(a)*o.r;hit=true;
@@ -30,7 +30,7 @@ export function route(a,b){
  let nodes=[a,b];
  for(let o of obstacles)for(let i=0;i<16;i++){
  let p={x:o.x+(o.r+.18)*cos(i*Math.PI/8),z:o.z+(o.r+.18)*sin(i*Math.PI/8)};
- if(abs(p.x)<=19&&p.z<=13&&p.z>=-24&&clear(p,p))nodes.push(p)
+ if(abs(p.x)<=21&&p.z<=13&&p.z>=-24&&clear(p,p))nodes.push(p)
  }
  const d=nodes.map(()=>Infinity),prev=[],seen=[];d[0]=0;
  for(;;){
