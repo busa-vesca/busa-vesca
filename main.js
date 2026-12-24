@@ -1,11 +1,11 @@
-import {languages,chooseLanguage} from './languages.js?v=3';
+import {languages,chooseLanguage} from './languages.js?v=4';
 const languageKey='vesca-lunar-base-language';
 let savedLanguage;
 try{savedLanguage=localStorage.getItem(languageKey)}catch{}
 let lang=chooseLanguage(new URL(location.href).searchParams.get('lang'),savedLanguage);
 let tr=languages[lang];
-import {ports} from './ports.js?v=3';
-import {start,route,pilot,drive,diff,clamp,dist} from './drive.js?v=3';
+import {ports} from './ports.js?v=4';
+import {start,route,pilot,drive,diff,clamp,dist} from './drive.js?v=4';
 const $=s=>document.querySelector(s),icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const {sin,cos,abs,max,min,round,floor,hypot,atan2,PI}=Math;
 const canvas=$('#surface'),ctx=canvas.getContext('2d'),fx=$('#fx'),g=fx.getContext('2d'),modal=$('dialog');
@@ -54,7 +54,7 @@ function render(high){
  let portrait=clamp((1.17-W/H)/.61,0,1);
  let pull=clamp((-car.z-2.8)*.079,0,1);
  const d=13.43-3.58*portrait+pull*3.73;
- f=min(H*1.042,W*(.654-.090*portrait));
+ f=min(H*1.042,W*(.576-.101*portrait));
  hor=H*(.327+.067*portrait-.053*pull);
  camY=(H*(.778-.051*portrait)-hor)*d/f;
  camX=car.x-sin(yaw)*d;camZ=car.z+cos(yaw)*d;
@@ -103,12 +103,15 @@ function render(high){
  let half=tag.offsetWidth/2;
  let tx=clamp(x,half+9,W-half-9);
  let ln=clamp(H*(touch?.026:.037),14,42),ty=max(y-ln,tag.offsetHeight+10);
- if(W<760){
-  if(p.id==='projects')ty-=46;
-  else if(p.id==='about'||p.id==='contact')ty-=16;
+ const shortLandscape=W>H&&H<=560;
+ if(W<760&&!shortLandscape){
+  if(p.id==='projects')ty-=55;
+  else if(p.id==='about'||p.id==='contact')ty-=26;
+  else ty-=10;
  }
  if((tx<W*.24||tx>W*.78)&&ty<88&&H>500)ty=94+tag.offsetHeight;
- if(W<680&&ty<66+tag.offsetHeight)ty=66+tag.offsetHeight;
+ if(shortLandscape)ty=max(ty,(tx>W*.39&&tx<W*.61?24:53)+tag.offsetHeight);
+ else if(W<680)ty=max(ty,66+tag.offsetHeight);
  if(labels.some(a=>abs(a.x-tx)<a.half+half+5&&abs(a.y-ty)<tag.offsetHeight+5))show=false;
  if(show){tag.style.left=tx+'px';tag.style.top=ty+'px';tag.style.setProperty('--line',max(9,y-ty)+'px');labels.push({x:tx,y:ty,half})}
  regions.push({p,x:mid,y:(bot+y)*.5,w:width,h:(bot-y)*.57,z});
@@ -225,8 +228,8 @@ function panelContent(id){
  case 'about':return ['user',tr.about,'BUSA VESCA','<p><strong>AI Systems Engineer</strong></p>'+tr.aboutText+'<button data-go="1" class="cta">'+tr.toProjects+'</button>'];
  case 'projects':return ['box',tr.launch,tr.projects,tr.items.map((body,i)=>'<div class="project"><b>'+projectNames[i]+'</b>'+body+'</div>').join('')+'<button data-go="2" class="cta">'+tr.toContact+'</button>'];
  case 'contact':return ['radio',tr.comms,tr.contact,tr.contactText+'<a class="cta" href="https://github.com/busa-vesca" target="_blank" rel="noopener noreferrer">'+icon('git')+' '+tr.git+'</a>'];
- case 'greenhouse':return ['leaf',tr.greenhouse,tr.greenTitle,'<img class="stationView" src="berries.webp" alt="'+tr.greenView+'"><p>'+tr.greenText+'</p><button data-go="4" class="cta">'+icon('crane')+tr.toBuild+'</button>'];
- case 'construction':return ['crane',tr.construction,tr.buildTitle,'<img class="stationView" src="crane.webp" alt="'+tr.buildView+'"><p>'+tr.buildText+'</p><button data-map class="cta">'+icon('map')+tr.map+'</button>'];
+ case 'greenhouse':return ['leaf',tr.greenhouse,tr.greenTitle,'<img class="stationView" src="berries.webp?v=4" alt="'+tr.greenView+'"><p>'+tr.greenText+'</p><button data-go="1" class="cta">'+icon('box')+tr.toProjects+'</button>'];
+ case 'construction':return ['crane',tr.construction,tr.buildTitle,'<img class="stationView" src="crane.webp?v=4" alt="'+tr.buildView+'"><p>'+tr.buildText+'</p><button data-map class="cta">'+icon('map')+tr.map+'</button>'];
  case 'help':return ['help',tr.manual,tr.help,tr.instructions.map(([name,body])=>'<div class="step"><b>'+name+'</b>'+body+'</div>').join('')+'<button class="cta" data-map>'+tr.map+'</button>'];
  case 'map':return ['map',tr.navigation,tr.map,'<canvas width="800" height="380" id="big"></canvas>'+ports.map((p,i)=>'<button class="stop" data-go="'+i+'">'+icon(p.icon)+p.label+'<em>'+(parked===p?tr.here:round(dist(car,p))+' '+tr.unit)+'</em></button>').join('')+'<button class="cta" data-home>'+tr.home+'</button>'];
  }
@@ -329,8 +332,8 @@ addEventListener('resize',resize);
 async function load(){
  resize();
  const asset=async url=>{let r=await fetch(url);if(!r.ok)throw Error(url);return r.arrayBuffer()};
- let ground=new Image();ground.src='regolith.webp?v=3';
- let [wasm,objects,geometry]=await Promise.all([asset('engine.wasm?v=3').then(b=>WebAssembly.instantiate(b)).catch(async()=>({instance:{exports:await import('./raster.js?v=3')}})),fetch('world.json?v=3').then(r=>r.json()),asset('world.bin?v=3'),ground.decode(),document.fonts.ready]);
+ let ground=new Image();ground.src='regolith.webp?v=4';
+ let [wasm,objects,geometry]=await Promise.all([asset('engine.wasm?v=3').then(b=>WebAssembly.instantiate(b)).catch(async()=>({instance:{exports:await import('./raster.js?v=3')}})),fetch('world.json?v=4').then(r=>r.json()),asset('world.bin?v=4'),ground.decode(),document.fonts.ready]);
  world=objects;E=wasm.instance.exports;mem=new Uint8Array(E.memory.buffer);
  let tmp=document.createElement('canvas');tmp.width=tmp.height=2048;let c=tmp.getContext('2d');c.drawImage(ground,0,0);
  mem.set(c.getImageData(0,0,2048,2048).data,33619968);tmp.width=tmp.height=1;mem.set(new Uint8Array(geometry),50397184);

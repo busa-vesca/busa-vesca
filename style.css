@@ -153,3 +153,7 @@ strong{font-weight:800;color:white}
  .stop{font-size:.85rem;padding:10px 8px;gap:6px}
  .stop em{font-size:.75rem}
 }
+@media (orientation:landscape) and (max-height:560px) and (max-width:700px){
+ .tag svg{display:none}
+ .tag{height:30px;padding:0 7px}
+}
